@@ -1,0 +1,60 @@
+.analytics-settings-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.analytics-notice {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: 16px;
+  inset-block-end: 16px;
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid #cfc3ec;
+  border-radius: 12px;
+  background: #fff;
+  color: #29203b;
+  box-shadow: 0 8px 24px rgb(41 32 59 / 14%);
+}
+
+.analytics-notice h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.analytics-notice p {
+  margin: 0 0 10px;
+  font-size: .9rem;
+}
+
+.analytics-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.analytics-notice button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #6243a5;
+  border-radius: 6px;
+  background: #fff;
+  color: #43287f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.analytics-notice button:focus-visible,
+.analytics-notice a:focus-visible,
+.analytics-settings-link:focus-visible {
+  outline: 2px solid #43287f;
+  outline-offset: 3px;
+}
+
+.analytics-notice a {
+  color: #43287f;
+  font-size: .9rem;
+  text-decoration: underline;
+}
