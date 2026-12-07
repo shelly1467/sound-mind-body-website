@@ -1,0 +1,44 @@
+name: Notify IndexNow after production deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      previous_deploy:
+        description: Commit SHA of the previous production deployment
+        required: true
+        type: string
+      current_deploy:
+        description: Commit SHA of the current successful production deployment
+        required: true
+        type: string
+      submit:
+        description: Send the verified changes to IndexNow (clear for a dry run)
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency: indexnow-production
+
+jobs:
+  notify:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare production revisions
+        env:
+          PREVIOUS_DEPLOY: ${{ inputs.previous_deploy }}
+          CURRENT_DEPLOY: ${{ inputs.current_deploy }}
+          SUBMIT: ${{ inputs.submit }}
+        run: |
+          args=(--before "$PREVIOUS_DEPLOY" --after "$CURRENT_DEPLOY")
+          if [[ "$SUBMIT" == true ]]; then
+            args+=(--submit)
+          fi
+          python3 .github/scripts/indexnow.py "${args[@]}"
